@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ZABAS Tactical Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo-area">
+
+<img src="img/logo.png" class="logo">
+
+
+
+</div>
+
+<nav class="menu">
+
+<a href="index.html">Inicio</a>
+<a href="#">Productos</a>
+<a href="#">Nosotros</a>
+<a href="#">Contacto</a>
+<a href="carrito.html" class="carrito-icono">
+🛒 <span id="contador-carrito">0</span>
+</a>
+
+</nav>
+
+</header>
+
+
+<section class="producto-detalle">
+<div class="contenedor-producto">
+<!-- GALERIA -->
+
+<div class="galeria">
+
+    
+
+<div class="zoom-container">
+
+<img id="imagenPrincipal" src="img/expedition81.jpg" class="imagen-principal">
+
+</div>
+
+
+<div class="miniaturas">
+
+<img src="img/expedition81.jpg" onclick="cambiarImagen(this)">
+<img src="img/expedition1.jpg" onclick="cambiarImagen(this)">
+<img src="img/expedition2.jpg" onclick="cambiarImagen(this)">
+<img src="img/expedition3.jpg" onclick="cambiarImagen(this)">
+<img src="img/expedition4.jpg" onclick="cambiarImagen(this)">
+
+
+
+</div>
+
+
+</div>
+
+
+<!-- INFORMACIÓN DEL PRODUCTO -->
+
+<div class="info-producto">
+
+<h1 class="titulo-producto">Morral Expedition 81 Litros</h1>
+
+<p class="precio">$329.900</p>
+
+<p class="descripcion">
+Morral táctico de hidratacion diseñado para operaciones rurales y travel.
+Fabricado con materiales resistentes y sistema MOLLE para accesorios adicionales.
+</p>
+
+<h3 class="subtitulo">Características</h3>
+
+<ul class="lista-caracteristicas">
+<li>Capacidad 81 litros</li>
+<li>Lona de alta tenacidad impermeable</li>
+<li>Cremalleras reforzadas</li>
+<li>Compartimento para Colchoneta Camping</li>
+<li>Correas para soporte lumbar y pectoral</li>
+<li>Accesorio: Capa cubre lluvia </li>
+</ul>
+
+<button class="boton-comprar" onclick="agregarAlCarrito()">
+Agregar al carrito
+</button>
+
+</div>
+
+</div>
+</section>
+</section>
+
+<section class="relacionados">
+
+<h2>Productos relacionados</h2>
+
+<div class="grid-relacionados">
+
+<div class="producto-card">
+<img src="img/expedition81.jpg">
+<h3>Expedition 81L</h3>
+<a href="producto-expedition.html" class="btn-producto">Ver producto</a>
+</div>
+
+<div class="producto-card">
+<img src="img/recon1.jpg">
+<h3>Morral Tactico Recon</h3>
+<a href="producto.html" class="btn-producto">Ver producto</a>
+</div>
+
+<div class="producto-card">
+<img src="img/quickdraw.jpg">
+<h3>QuickDraw CCW Pack</h3>
+<a href="producto-quickdraw.html" class="btn-producto">Ver producto</a>
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<footer class="footer">
+
+<div class="footer-contenido">
+
+<p>© 2025 ZABAS Tactical Store</p>
+
+<p>Equipamiento táctico para misiones reales</p>
+
+</div>
+
+</footer>
+
+
+
+</script>
+
+
+<script>
+
+function cambiarImagen(imagen){
+document.getElementById("imagenPrincipal").src = imagen.src;
+}
+
+const zoomContainer = document.querySelector(".zoom-container");
+const image = document.querySelector(".imagen-principal");
+
+if(zoomContainer){
+
+zoomContainer.addEventListener("mousemove", function(e){
+
+const rect = zoomContainer.getBoundingClientRect();
+
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const xPercent = (x / rect.width) * 100;
+const yPercent = (y / rect.height) * 100;
+
+image.style.transformOrigin = xPercent + "% " + yPercent + "%";
+image.style.transform = "scale(2)";
+
+});
+
+zoomContainer.addEventListener("mouseleave", function(){
+
+image.style.transform = "scale(1)";
+
+});
+
+}
+
+</script>
+<script src="js/carrito.js"></script>
+
+
+</body>
+
+
+</html>
